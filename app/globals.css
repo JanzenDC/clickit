@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #06080d;
+  --foreground: #e7e9ea;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+}
+
+/* Keyboard visualizer — horizontal “running rainbow” light bar only (keys stay neutral). */
+.running-rgb-bar {
+  background: linear-gradient(
+    90deg,
+    #a855f7,
+    #ec4899,
+    #fda4af,
+    #fcd34d,
+    #a3e635,
+    #4ade80,
+    #22d3ee,
+    #a855f7
+  );
+  background-size: 200% 100%;
+  animation: running-rgb-scroll 3.5s linear infinite;
+}
+
+@keyframes running-rgb-scroll {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-rgb-bar {
+    animation: none;
+    background-position: 40% 50%;
+  }
+}
